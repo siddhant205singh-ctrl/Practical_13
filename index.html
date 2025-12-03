@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Blog - Discover Delicious Recipes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>🍳 Recipe Blog</h1>
+                <p>Discover and Share Delicious Recipes</p>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-filter="all">All Recipes</button>
+                <button class="nav-btn" data-filter="breakfast">Breakfast</button>
+                <button class="nav-btn" data-filter="lunch">Lunch</button>
+                <button class="nav-btn" data-filter="dinner">Dinner</button>
+                <button class="nav-btn" data-filter="dessert">Dessert</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Search and Actions Section -->
+        <section class="search-section">
+            <div class="search-wrapper">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-bar" 
+                    placeholder="Search recipes by name, ingredients..."
+                    autocomplete="off"
+                >
+                <button class="search-btn">🔍</button>
+            </div>
+            <button class="add-recipe-btn" id="addRecipeBtn">+ Add Your Recipe</button>
+        </section>
+
+        <!-- Recipes Grid -->
+        <section class="recipes-section">
+            <div id="recipesList" class="recipes-grid">
+                <!-- Recipes will be dynamically inserted here -->
+            </div>
+            <div id="noResults" class="no-results" style="display:none;">
+                <p>No recipes found. Try searching with different keywords!</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add Recipe Modal -->
+    <div id="addRecipeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Submit Your Recipe</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <form id="recipeForm" class="recipe-form">
+                <div class="form-group">
+                    <label for="recipeName">Recipe Name *</label>
+                    <input 
+                        type="text" 
+                        id="recipeName" 
+                        required 
+                        placeholder="e.g., Chocolate Chip Cookies"
+                    >
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <select id="category" required>
+                            <option value="">Select a category</option>
+                            <option value="breakfast">Breakfast</option>
+                            <option value="lunch">Lunch</option>
+                            <option value="dinner">Dinner</option>
+                            <option value="dessert">Dessert</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="servings">Servings *</label>
+                        <input 
+                            type="number" 
+                            id="servings" 
+                            min="1" 
+                            required 
+                            placeholder="4"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cookTime">Cook Time (min) *</label>
+                        <input 
+                            type="number" 
+                            id="cookTime" 
+                            min="1" 
+                            required 
+                            placeholder="30"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea 
+                        id="description" 
+                        required 
+                        placeholder="Brief description of your recipe..."
+                        rows="3"
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="ingredients">Ingredients (comma separated) *</label>
+                    <textarea 
+                        id="ingredients" 
+                        required 
+                        placeholder="e.g., 2 cups flour, 1 cup sugar, 2 eggs..."
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="instructions">Instructions (step by step) *</label>
+                    <textarea 
+                        id="instructions" 
+                        required 
+                        placeholder="1. First step&#10;2. Second step&#10;3. Third step..."
+                        rows="5"
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="authorName">Your Name *</label>
+                    <input 
+                        type="text" 
+                        id="authorName" 
+                        required 
+                        placeholder="Your name"
+                    >
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn-submit">Submit Recipe</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Recipe Detail Modal -->
+    <div id="recipeDetailModal" class="modal">
+        <div class="modal-content modal-detail">
+            <div class="modal-header">
+                <h2 id="detailRecipeName"></h2>
+                <button class="close-btn" id="closeDetailModal">&times;</button>
+            </div>
+            <div id="recipeDetail" class="recipe-detail">
+                <!-- Recipe details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 Recipe Blog. Share your culinary creations with the world!</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
